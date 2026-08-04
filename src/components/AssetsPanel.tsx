@@ -36,6 +36,13 @@ export function AssetsPanel() {
     );
   }, [assets, filter, toBaseCurrency]);
 
+  const filterCounts = useMemo(() => {
+    return assets.reduce((acc, asset) => {
+      acc[asset.type] = (acc[asset.type] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+  }, [assets]);
+
   const filters: Filter[] = ["all", ...ASSET_TYPES];
 
   const subtitle = (asset: Asset): string => {
@@ -73,8 +80,7 @@ export function AssetsPanel() {
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {filters.map((f) => {
-          const count =
-            f === "all" ? assets.length : assets.filter((a) => a.type === f).length;
+          const count = f === "all" ? assets.length : (filterCounts[f] || 0);
           return (
             <button
               key={f}
