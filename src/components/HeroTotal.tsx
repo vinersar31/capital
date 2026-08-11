@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { ArrowDownRight, ArrowUpRight, Minus, TrendingDown, TrendingUp } from "lucide-react";
 import clsx from "clsx";
 import { useCapital } from "@/hooks/useCapital";
@@ -22,7 +23,7 @@ export function HeroTotal() {
   const pnlUp = gains.gain > 0.0001;
   const pnlDown = gains.gain < -0.0001;
 
-  const sorted = [...snapshots].sort((a, b) => a.date.localeCompare(b.date));
+  const sorted = useMemo(() => [...snapshots].sort((a, b) => a.date.localeCompare(b.date)), [snapshots]);
   const current = sorted.length ? sorted[sorted.length - 1].netWorth : totals.netWorth;
   const previous = sorted.length > 1 ? sorted[sorted.length - 2].netWorth : current;
   const change = changeFraction(current, previous);
