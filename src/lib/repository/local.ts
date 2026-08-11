@@ -8,16 +8,20 @@ function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+let fallbackCounter = 0;
+
 function newId(): string {
-  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
-    return crypto.randomUUID();
+  if (typeof globalThis.crypto !== "undefined") {
+    if (typeof globalThis.crypto.randomUUID === "function") {
+      return globalThis.crypto.randomUUID();
+    }
+    if (typeof globalThis.crypto.getRandomValues === "function") {
+      const array = new Uint8Array(16);
+      globalThis.crypto.getRandomValues(array);
+      return Array.from(array, (byte) => byte.toString(16).padStart(2, '0')).join('');
+    }
   }
-  if (typeof crypto !== "undefined" && "getRandomValues" in crypto) {
-    const array = new Uint8Array(16);
-    crypto.getRandomValues(array);
-    return Array.from(array, (byte) => byte.toString(16).padStart(2, '0')).join('');
-  }
-  return `id-${Date.now()}`;
+  return `id-${Date.now()}-${fallbackCounter++}`;
 }
 
 /**
