@@ -30,10 +30,10 @@ export function AssetsPanel() {
 
   const filtered = useMemo(() => {
     const list = filter === "all" ? assets : assets.filter((a) => a.type === filter);
-    return [...list].sort(
-      (a, b) =>
-        toBaseCurrency(b.value, b.currency) - toBaseCurrency(a.value, a.currency),
-    );
+    return list
+      .map(item => ({ item, baseValue: toBaseCurrency(item.value, item.currency) }))
+      .sort((a, b) => b.baseValue - a.baseValue)
+      .map(obj => obj.item);
   }, [assets, filter, toBaseCurrency]);
 
   const filters: Filter[] = ["all", ...ASSET_TYPES];
