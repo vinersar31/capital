@@ -19,7 +19,7 @@ export function SummaryCards() {
     <section className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-6">
       {ASSET_TYPES.map((type: AssetType, index) => {
         const meta = ASSET_META[type];
-        const bucket = buckets.find((b) => b.type === type);
+        const bucket = buckets.get(type);
         const base = bucket?.base ?? 0;
         const count = bucket?.count ?? 0;
         const amount = baseToDisplay(base);
