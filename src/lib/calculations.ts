@@ -34,7 +34,7 @@ export interface TypeBucket {
 }
 
 /** Totals grouped by asset type (value in base currency). */
-export function totalsByType(assets: Asset[], rates: RatesToBase): TypeBucket[] {
+export function totalsByType(assets: Asset[], rates: RatesToBase): Map<AssetType, TypeBucket> {
   const map = new Map<AssetType, TypeBucket>();
   for (const a of assets) {
     const bucket = map.get(a.type) ?? { type: a.type, base: 0, count: 0 };
@@ -42,7 +42,7 @@ export function totalsByType(assets: Asset[], rates: RatesToBase): TypeBucket[] 
     bucket.count += 1;
     map.set(a.type, bucket);
   }
-  return [...map.values()];
+  return map;
 }
 
 export interface AllocationSlice {
@@ -56,7 +56,7 @@ export function allocationByType(
   assets: Asset[],
   rates: RatesToBase,
 ): AllocationSlice[] {
-  return totalsByType(assets, rates)
+  return Array.from(totalsByType(assets, rates).values())
     .filter((b) => !isLiability(b.type))
     .map((b) => ({ type: b.type, value: b.base, count: b.count }))
     .filter((s) => s.value > 0)
