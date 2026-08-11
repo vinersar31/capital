@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, sentTo: maskEmail(config.to) });
   } catch (e) {
     return NextResponse.json(
-      { ok: false, error: e instanceof Error ? e.message : "Failed to send email." },
+      { ok: false, error: "Failed to send email." },
       { status: 500 },
     );
   }
