@@ -1,5 +1,6 @@
 "use client";
 
+import React, { useMemo } from "react";
 import { Activity } from "lucide-react";
 import {
   Area,
@@ -23,9 +24,11 @@ export function NetWorthChart() {
   const { snapshots } = useCapital();
   const { display, baseToDisplay } = useCurrency();
 
-  const data = [...snapshots]
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .map((s) => ({ date: s.date, value: baseToDisplay(s.netWorth) }));
+  const data = useMemo(() => {
+    return [...snapshots]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((s) => ({ date: s.date, value: baseToDisplay(s.netWorth) }));
+  }, [snapshots, baseToDisplay]);
 
   const Custom = ({ active, payload }: TooltipProps) => {
     if (!active || !payload?.length) return null;
